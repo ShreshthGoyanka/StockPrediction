@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ML Based Financial Transactions</title>
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://kit.fontawesome.com/ac5d873555.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+
+<body class="light-theme">
+
+    <div class="theme-toggle">
+        <button id="toggleTheme"><i id="themeIcon" class="fa-solid fa-moon"></i></button>
+    </div>
+
+    <div class="main">
+        <h1>ML Based Financial Transactions</h1>
+
+        <div class="stock-info">
+            <label for="stockName">Stock Symbol</label>
+            <input type="text" id="stockName" name="stockName" placeholder="e.g., AAPL" required />
+        </div>
+
+        <div class="stock-analysis">
+            <label for="startDate">Start Date</label>
+            <input type="date" id="startDate" name="startDate" required />
+
+            <label for="endDate">End Date</label>
+            <input type="date" id="endDate" name="endDate" required />
+
+            <label>
+                <input type="checkbox" id="historic" name="historic" />
+                Train on Full Historical Data
+            </label>
+        </div>
+
+        <button id="submitBtn">Submit Transaction</button>
+
+        <div class="message" id="messageArea"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

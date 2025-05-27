@@ -1,0 +1,127 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 2rem;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.light-theme {
+    background: #e0e4e7;
+    color: #333;
+}
+
+.dark-theme {
+    background: #121212;
+    color: #f4f4f4;
+}
+
+.main {
+    max-width: 500px;
+    margin: auto;
+    padding: 2rem;
+    background-color: #f3f3f3;
+    border-radius: 12px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.dark-theme .main {
+    background-color: #1e1e1e;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.05);
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.stock-info,
+.stock-analysis,
+.theme-toggle {
+    margin-bottom: 1.5rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: bold;
+}
+
+input[type="text"],
+input[type="date"] {
+    width: 100%;
+    padding: 0.7rem;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    background-color: white;
+    color: #333;
+}
+
+.dark-theme input[type="text"],
+.dark-theme input[type="date"] {
+    background-color: #333;
+    color: #f4f4f4;
+    border-color: #555;
+}
+
+input[type="checkbox"] {
+    margin-right: 0.5rem;
+}
+
+button {
+    width: 100%;
+    padding: 0.8rem;
+    background-color: #007BFF;
+    color: white;
+    font-size: 1rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+.theme-toggle {
+    position: absolute;
+    top: 1.5rem;
+    right: 2rem;
+    margin-bottom: 0;
+    display: flex;
+    justify-content: flex-end;
+    z-index: 10;
+}
+
+.theme-toggle button {
+    width: auto;
+    height: auto;
+    margin-bottom: 1.5rem;
+    border-radius: 50%;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.theme-toggle button i {
+    transition: color 0.3s, transform 0.3s;
+}
+
+.dark-theme .theme-toggle button i {
+    transform: rotate(180deg) scale(1.2);
+}
+.light-theme .theme-toggle button i {
+    transform: rotate(0deg) scale(1);
+}
+
+.message {
+    text-align: center;
+    margin-top: 1rem;
+    font-size: 0.95rem;
+}
+
+.blurred {
+    filter: blur(1px);
+    pointer-events: none;
+    opacity: 0.7;
+    transition: filter 0.3s, opacity 0.3s;
+}
