@@ -1,1 +1,1 @@
-<h1>ML based Stock Prediciton</h1>
+<h1>Stock Prediction</h1>
