@@ -37,30 +37,51 @@ $(document).ready(function () {
     $('#submitBtn').click(function () {
         const stock = $('#stockName').val().trim();
         const isHistoric = $historic.is(':checked');
+        const start = $startDate.val();
+        const end = $endDate.val();
 
         if (!stock) {
             $messageArea.text('Please enter a valid stock symbol.').css('color', 'red');
             return;
         }
-
         if (!isHistoric) {
-            const start = $startDate.val();
-            const end = $endDate.val();
-
             if (!start || !end) {
                 $messageArea.text('Please select both start and end dates.').css('color', 'red');
                 return;
             }
-
             if (new Date(start) > new Date(end)) {
                 $messageArea.text('Start date must be before end date.').css('color', 'red');
                 return;
             }
         }
 
-        $messageArea
-            .text(`Training initiated for ${stock} ${isHistoric ? 'on full historical data' : `from ${$startDate.val()} to ${$endDate.val()}`}.`)
-            .css('color', 'green');
+        $messageArea.text('Processing...').css('color', 'blue');
+
+        // Send data to Flask backend
+        $.ajax({
+            url: 'http://127.0.0.1:5000/analyze',
+            method: 'POST',
+            contentType: 'application/json',
+            data: JSON.stringify({
+                stock: stock,
+                start_date: start,
+                end_date: end,
+                historic: isHistoric
+            }),
+            success: function (response) {
+                // Show insights and recommendations
+                let html = `<b>Analysis Complete!</b><br>`;
+                html += `<b>Insights:</b><ul>`;
+                response.insights.forEach(i => html += `<li>${i}</li>`);
+                html += `</ul><b>Recommendations:</b><ul>`;
+                response.recommendations.forEach(r => html += `<li>${r}</li>`);
+                html += `</ul>`;
+                $messageArea.html(html).css('color', 'green');
+            },
+            error: function () {
+                $messageArea.text('Error processing request.').css('color', 'red');
+            }
+        });
     });
 
     $toggleTheme.click(function () {
