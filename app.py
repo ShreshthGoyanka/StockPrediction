@@ -24,6 +24,7 @@ def analyze():
         trading_system.fetch_historical_data()
     else:
         trading_system.fetch_data()
+    
     X, y, clean_data = trading_system.create_features()
     trading_system.train_models(X, y)
     results = simple_backtest_analysis(trading_system, X, y, clean_data)

@@ -12,8 +12,8 @@ import warnings
 warnings.filterwarnings('ignore')
 
 class MLTradingSystem:
-    def __init__(self, symbols, start_date, end_date):
-        self.symbols = symbols
+    def __init__(self, symbol, start_date, end_date):
+        self.symbol = symbol
         self.start_date = start_date
         self.end_date = end_date
         self.data = {}
@@ -22,30 +22,33 @@ class MLTradingSystem:
         self.results = {}
     
     def fetch_data(self):
-        """Fetch stock data for all symbols"""
+
         print("Fetching data...")
-        for symbol in self.symbols:
+        
+        for symbol in self.symbol:
             try:
                 ticker = yf.Ticker(symbol)
                 data = ticker.history(start=self.start_date, end=self.end_date)
                 self.data[symbol] = data
                 print(f"✓ {symbol}: {len(data)} days of data")
+
             except Exception as e:
                 print(f"✗ Error fetching {symbol}: {e}")
         
-        print(f"Successfully fetched data for {len(self.data)} symbols")
+        print(f"Successfully fetched data for {len(self.data)} symbol")
 
-    def fetch_historical_data(self, symbol):
-        try:
-            ticker = yf.Ticker(symbol)
-            data = ticker.history(period="max")
-            self.data[symbol] = data
-            print(f"✓ {symbol}: {len(data)} days of historical data")
-        except Exception as e:
-            print(f"✗ Error fetching historical data for {symbol}: {e}")
+    def fetch_historical_data(self):
+        for symbol in self.symbols:
+            try:
+                ticker = yf.Ticker(symbol)
+                data = ticker.history(period="max")
+                self.data[symbol] = data
+                print(f"✓ {symbol}: {len(data)} days of historical data")
+            except Exception as e:
+                print(f"✗ Error fetching historical data for {symbol}: {e}")
     
     def calculate_technical_indicators(self, df):
-        """Calculate technical indicators for a single stock"""
+
         df = df.copy()
         
         # Price-based features
@@ -119,6 +122,9 @@ class MLTradingSystem:
                                      .shift(-1) > self.features_df['Close']).astype(int)
         
         print(f"Created dataset with {len(self.features_df)} rows")
+
+        
+        print(f"dataset: {self.features_df}")
         
         # Select feature columns
         feature_cols = [col for col in self.features_df.columns 
@@ -129,6 +135,10 @@ class MLTradingSystem:
         clean_data = self.features_df[feature_cols + ['Target', 'Symbol', 'Date']].dropna()
         
         print(f"Clean dataset with {len(clean_data)} rows and {len(feature_cols)} features")
+
+        print(f"dataset: {clean_data}")
+
+
         print(f"Target distribution: {clean_data['Target'].value_counts().to_dict()}")
         
         return clean_data[feature_cols], clean_data['Target'], clean_data
