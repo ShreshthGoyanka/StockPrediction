@@ -13,5 +13,4 @@ A machine-learning project that forecasts a stock's closing price from historica
 - [ ] The dense network uses same-day `Close` (and features derived from it) as input while predicting `Close`, which inflates its scores. Predict the *next* day's value instead.
 - [ ] Add a naive baseline ("tomorrow = today") and report directional accuracy.
 - [ ] Add walk-forward validation, early stopping, and fixed random seeds.
-- [ ] Add `requirements.txt` version pins, a `.gitignore`, and a license.
 - [ ] Show prediction charts in the web UI (Chart.js is already loaded).
