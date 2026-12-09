@@ -1,0 +1,10 @@
+yfinance
+pandas
+numpy
+scikit-learn
+tensorflow
+tensorflow-metal # For Mac Silicon chips
+matplotlib
+seaborn
+flask
+flask-cors
