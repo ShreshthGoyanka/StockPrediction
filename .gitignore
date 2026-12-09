@@ -1,1 +1,41 @@
+# Python bytecode / caches
+__pycache__/
+*.py[cod]
+*.pyc
+
+# Virtual environments
+venv/
+.venv/
+env/
 .python-version
+
+# Environment variables / secrets
+.env
+.env.*
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Model artifacts and downloaded data
+*.h5
+*.keras
+*.pkl
+*.joblib
+data/
+*.csv
+
+# Logs
+*.log
+
+# IDE / OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Test / build output
+.pytest_cache/
+.coverage
+build/
+dist/
+*.egg-info/
